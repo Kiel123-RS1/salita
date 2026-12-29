@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Salita caption styles</title>
+<meta name="claude:search" content="A gallery of animated caption styles for short vertical videos. Type a line and every style plays it at once; open one to change colours, size, position and timing, load an .srt file or tap the words along to a clip, then save it with a see-through background for a video editor. A wall of colour tiles. Also called subtitle templates, kinetic text or word-by-word captions.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="band">
+  <h1>Salita</h1>
+  <p id="lede">Free caption styles for short videos. Type your line, pick a style, and drop it into your editor.</p>
+</header>
+<main>
+  <section id="wall">
+    <div class="band line">
+      <label for="text">Your line</label>
+      <textarea id="text" rows="2" spellcheck="false"></textarea>
+      <button id="still" type="button">Pause</button>
+    </div>
+    <div id="tiles"></div>
+  </section>
+
+  <section id="bench" hidden>
+    <div class="band bar">
+      <button id="back" type="button">All styles</button>
+      <div><h2 id="name"></h2><p id="about"></p></div>
+    </div>
+    <div class="band work">
+      <div id="left">
+        <div id="stage"><video id="clip" playsinline hidden></video><canvas id="big"></canvas></div>
+        <div id="play">
+          <button id="go" type="button">Pause</button>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the caption">
+        </div>
+      </div>
+      <div id="right">
+        <fieldset>
+          <legend>Words and timing</legend>
+          <label for="text2">Your line</label>
+          <textarea id="text2" rows="3" spellcheck="false"></textarea>
+          <p id="timing"></p>
+          <div class="pair">
+            <label for="speed">Speed <output id="speedout"></output></label>
+            <input id="speed" type="range" min="1.2" max="5" step="0.1" value="2.6">
+          </div>
+          <div class="row">
+            <label class="file" for="subs">Load .srt, .vtt or word .json<input id="subs" type="file" accept=".srt,.vtt,.json,.txt"></label>
+            <label class="file" for="video">Put my clip behind it<input id="video" type="file" accept="video/*,audio/*"></label>
+            <button id="auto" type="button" hidden>Use automatic timing</button>
+          </div>
+          <div id="tapbox" hidden>
+            <button id="tap" type="button">Tap the words to my clip</button>
+            <p id="taphelp">Your clip plays from the start. Press Space, or this button, at the moment each word is said.</p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Look</legend>
+          <div id="colors" class="row"></div>
+          <div class="pair"><label for="size">Size</label><input id="size" type="range" min="0.5" max="1.15" step="0.01" value="1"></div>
+          <div class="pair"><label for="y">Height on screen</label><input id="y" type="range" min="0.2" max="0.85" step="0.01" value="0.62"></div>
+          <div class="pair"><label for="max">Words at a time</label><input id="max" type="number" min="1" max="12"></div>
+          <button id="reset" type="button">Reset the look</button>
+        </fieldset>
+        <fieldset>
+          <legend>Save it for your editor</legend>
+          <div class="row">
+            <label for="frame">Frame<select id="frame"><option value="1080x1920">1080 × 1920, vertical</option><option value="1080x1350">1080 × 1350, feed</option><option value="1080x1080">1080 × 1080, square</option><option value="1920x1080">1920 × 1080, wide</option></select></label>
+            <label for="fps">Frames a second<select id="fps"><option value="24000/1001">23.976</option><option value="24/1">24</option><option value="25/1">25</option><option value="30000/1001">29.97</option><option value="30/1" selected>30</option><option value="60/1">60</option></select></label>
+          </div>
+          <div class="row">
+            <button id="zip" class="main" type="button">Save pictures (.zip)</button>
+            <button id="mov" class="main" type="button">Save video (.mov)</button>
+            <button id="stop" type="button" hidden>Stop</button>
+          </div>
+          <progress id="bar" max="1" value="0" hidden></progress>
+          <p id="note" role="status"></p>
+          <p id="movnote" hidden>The .mov button works in the downloaded copy of this page, not in this preview.</p>
+          <details>
+            <summary>How to bring it into your editor</summary>
+            <p>Both files have a see-through background and start at the first moment of your video, so put them at the very start of the timeline, on a track above it.</p>
+            <ul>
+              <li><b>Premiere Pro:</b> unzip, then File, Import, click the first picture and tick Image Sequence. Match the frame rate you chose here.</li>
+              <li><b>After Effects:</b> unzip, then File, Import, File, click the first picture and tick PNG Sequence.</li>
+              <li><b>Blender:</b> in the Video Editor, Add, Image/Sequence and select every picture, or Add, Movie for the .mov.</li>
+            </ul>
+            <p>/*TESTED*/</p>
+          </details>
+        </fieldset>
+        <details id="codebox">
+          <summary>The code for this style</summary>
+          <button id="copy" type="button">Copy</button>
+          <pre><code id="code"></code></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="band">
+  <p>Every style is one small file, and anyone can add one. The code is MIT licensed and the fonts are under the SIL Open Font License.</p>
+</footer>
+<script>/*JS*/</script>
+</body>
+</html>

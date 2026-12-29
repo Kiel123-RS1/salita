@@ -1,0 +1,1 @@
+Checked so far: both files open with their see-through background in Blender 5.3. Premiere Pro lists numbered PNG pictures as a supported format, but nobody has checked these files in Premiere Pro or After Effects yet. CapCut and phone editors are not supported yet.
